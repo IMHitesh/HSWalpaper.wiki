@@ -65,3 +65,8 @@
         `}`
         `task.resume()`
     `}`
+
+`struct ModelCountry : Decodable {`
+    `let id: String?`
+    `let name: String?`
+`}`
