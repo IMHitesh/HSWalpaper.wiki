@@ -37,3 +37,31 @@
 `}`
 
 `@end`
+
+
+
+
+
+
+
+`func CallSimpleGetAPI() {`
+        
+        `let url = URL(string: "http://beta.voiceofsap.org/wp-json/custom-api/v3/country-list")!`
+        
+        `let task = URLSession.shared.dataTask(with: url) {(data, response, error) in`
+            `guard let data = data else {`
+                `print(error.debugDescription)`
+                `return`
+            `}`
+            
+            `do {`
+                `let objModalClass = try JSONDecoder().decode([ModelCountry].self,from: data)`
+                `print(objModalClass)`
+            `} catch let errorParsing{`
+                `print("Parsing eror:\(errorParsing.localizedDescription)")`
+            `}`
+            
+            `print(String(data: data, encoding: .utf8)!)`
+        `}`
+        `task.resume()`
+    `}`
